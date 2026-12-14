@@ -1487,7 +1487,7 @@ function film(){
  return 'url('+c.toDataURL()+')'
 }
 document.documentElement.style.setProperty('--film',film())
-const localPreset=null
+const localPreset={"room":"五年级四班","names":["李儒一","郑心仪","陈灏","陈雨杨","钟佳妮","高伊伊","张安柠","詹梓誉","范宏彦","詹萱艺","李孝琰","刘子圳","张梓业","李诗糖","沈嘉尧","黄心悦","余佳文","詹嘉悦","田嘉莱","赖俊橙","王曦玥","游颂恩","陈冠霖","周志杰","刘恩悦","刘锦轩","詹羽檬","谢梓杰","刘奕辰","庄嘉佑","邱展韬","张釜铭","张诗怡","刘诗悦","杨礼昊","郑雅丽","杨嘉浩","陈蓓蓓","宋明君","刘金武","杨逸轩","罗晨珉","李铭泰","许一鸣"]}
 const demo={task:'晨读打卡',room:'三年级二班',names:'陈子涵 林沐阳 王梓轩 许安然 赵一诺 周星宇 苏雨桐 吴浩然 徐可欣 孙明远 张若曦 郑思齐 李子墨 江南 顾昕妍 程宇航 沈佳宁 方小禾 唐诗雨 刘奕辰 杨梓萱 陆景行 季云舒 陈嘉乐 黄子睿 朱语晴 林知夏 蒋晨曦 王思远 何安琪 谢承宇 宋欣怡 罗锦程 夏天 高晓彤 马可 刘书言 张予安 叶星辰 白芷晴 许一帆 韩乐乐 梁若溪 余泽宇 周子涵 冯念念 彭明轩 杜若宁'.split(' '),done:[],mute:false}
 let timer
 function notify(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3200)}

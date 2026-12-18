@@ -161,6 +161,18 @@ function intro(){
  }
  rows=[['转过角度',Math.round(t*360)+'°'],['已转圈数',f(t)+' 圈']]
 }
+function colorWheel(x,y,r,spin,half=false){
+ const colors=['#36c8ad','#ffcf4c','#9981ea','#62b9ff','#ff9280','#94d55e','#ef8bce','#47d9ed']
+ const count=half?4:8
+ art+='<g class="color-wheel" transform="translate('+x+' '+y+') rotate('+(spin*180/P)+')">'
+ for(let i=0;i<count;i++){
+  let arc=sample(v=>pt(0,0,r,(i+v)*P/4),1,16)
+  path([[0,0],...arc,[0,0]],W,1.6,colors[i])
+ }
+ let rim=sample(v=>pt(0,0,r,v*count*P/4),1,96)
+ path([...rim,rim[0]],N,2.4)
+ art+='</g>'
+}
 function rolling(){
  title='圆心走了多远？';question='不打滑时，圆心路程和轮缘相对圆心转过的弧长，哪个更长？';options=['圆心路程','一样长','转过的弧长'];answer=1
  hint='橙点是此刻的接触点，红点是最初贴地的轮缘标记。看红点随轮子旋转，再对照下方的两把尺。'
@@ -168,8 +180,7 @@ function rolling(){
  if(k<2){box(38,276,624,14,'#d7e5f5');line([38,276],[662,276],N);txt(350,65,k===1?['沿弧滚动','绕右端点翻转','绕另一端点翻转','沿弧滚动'][Math.min(3,Math.floor(t*4))]:'向右滚一圈',N,23)}
  else if(k<4)dot(350,180,112,'#e2edf9',N,3)
  else path([[270,119],[430,119],[350,119+80*Math.sqrt(3)],[270,119]],N,3,'#e2edf9')
- if(k===1){let ps=sample(v=>pt(x,y,r,b+P*v),1,60);path([...ps,ps[0]],G,3,'#b5efdf');a=b+P/2}
- else dot(x,y,r,'#b5efdf',G,3)
+ colorWheel(x,y,r,b,k===1)
  path(sample(v=>{let q=lab.roll(k,v);return[q.x,q.y]},t,420),B,4)
  // The initial mark moves with the wheel. The instantaneous contact is a different point.
  if(k===0){
@@ -187,7 +198,7 @@ function rolling(){
  if(k>0){
  // Show the spin in a non-rotating frame, alongside the moving contact.
  let z=Math.abs(b)/T,phase=z%1||+!!z,sgn=k===3?-1:1
- dot(83,105,43,'#fff',L,2)
+ colorWheel(83,105,38,b);dot(83,105,43,'none',L,2)
  path(sample(v=>pt(83,105,43,(P/2+T*v)*sgn),phase),O,6)
  line([83,105],pt(83,105,43,a),'#e85363',3);dot(...pt(83,105,43,a),6,'#e85363')
  dot(83,105,5,N);txt(83,40,'自转放大镜',N,18);txt(83,179,f(z)+' 圈',N,19)

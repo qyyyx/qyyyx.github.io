@@ -19,8 +19,17 @@ section{border-radius:30px;border:3px solid #ffc361;box-shadow:0 5px #ee912d,0 1
 h1{font-size:clamp(22px,5.25vw,27px);margin:0;font-weight:850;letter-spacing:.04em}
 p{margin:6px 0 19px;font-size:15px;color:#975434}
 input,button{font:inherit;width:100%}
-input{display:block;height:52px;border:1.5px solid #f0be80;border-radius:14px;background:#fffdfa;text-align:center;color:#73351d;font-size:17px;letter-spacing:.05em}
-input::placeholder{font-size:16px;color:#ae7a54;letter-spacing:.02em}
+.pin{display:grid;position:relative;grid-template-columns:repeat(4,1fr);gap:10px;width:min(100%,278px);margin:auto}
+.pin input{position:absolute;inset:0;opacity:0;height:100%;font-size:23px;cursor:text}
+.pin span{display:grid;place-items:center;height:clamp(50px,8svh,62px);border:1.5px solid #efbd80;border-radius:14px;background:#fffdfa;box-shadow:0 2px #f6e2bd}
+.pin span.filled::before{content:"";background:#892d16;border-radius:50%;width:14px;height:14px}
+.pin:focus-within span.active{border-color:#ef5127;box-shadow:0 0 0 3px #ffad663d}
+.pin:focus-within span.active:not(.filled)::before{content:"";width:2px;height:24px;background:#ed4617}
+.pin:has(input[aria-invalid=true]) span{border-color:#de3316}
+#unlock .primary{margin-top:21px}
+#sharedLink{color:#79351f;border:1px solid #efa867;border-radius:8px;padding:8px;background:#fffdf5}
+#copy{margin-right:14px}
+#noInvite{margin:14px 0 2px}
 button{display:block;border:0;cursor:pointer;touch-action:manipulation}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #f79a29;outline-offset:3px}
 .primary{font-weight:800;font-size:18px;margin:14px 0 0;display:flex;align-items:center;justify-content:center;gap:10px;color:#fff9dc;background:linear-gradient(#ff5937,#ed301b);box-shadow:0 4px #c32a0b,inset 0 1.5px #ff926a,0 7px 14px #bd220f20;border-radius:15px;min-height:53px;padding:9px 14px}
@@ -39,35 +48,56 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #f79a
 <img width="1200" height="960" src="lucky-cat.webp" alt="">
 <section>
 <h1>积分红包 · 教师入口</h1>
-<form id="unlock">
-  <p>输入教师码，打开实名课堂。</p>
-  <input type="password" aria-label="教师码" aria-describedby="status" autocomplete="off" spellcheck="false" placeholder="请输入教师码" required>
+<form id="unlock" hidden novalidate>
+  <p>请输入 4 位数字教师码</p>
+  <label class="pin">
+    <input type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="one-time-code" enterkeyhint="go" aria-label="4 位数字教师码" aria-describedby="status" required>
+    <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+  </label>
   <button type="submit" class="primary">进入课堂</button>
-  <div class="note">使用教师专属链接可以直接选择班级。</div>
-  <a class="secondary" href="./#g4">用编号体验抽红包</a>
 </form>
+<p id="noInvite" hidden>请扫描教师入口二维码，或打开老师分享的专属链接，再输入 4 位教师码。</p>
 <div id="choose" hidden>
   <p>选择班级，打开带姓名的在线课堂。</p>
   <div id="buttons"></div>
   <div class="note">下课后请关闭本标签页或返回这里退出。</div>
+  <button type="button" id="copy" class="secondary">复制教师链接</button>
   <button type="button" id="logout" class="secondary">退出实名课堂</button>
+  <input id="sharedLink" aria-label="教师专属链接" readonly hidden>
 </div>
 <div id="status" role="status"></div>
+<a id="demo" class="secondary" href="./#g4" hidden>用编号体验抽红包</a>
 <noscript>请允许浏览器运行 JavaScript 后重试。</noscript>
 </section>
 </main>
 <script src="classes.js"></script>
 <script>
 'use strict';
-const sealed = {"salt":"3CFQDeEb55gFnugpQjbonQ==","iv":"UwoPanFPWvUNred6","iterations":600000,"payload":"BI0DVYkzVSZv9IXdTzjl14pgA1SaPVZ4Qsu7ACZoaxyKGXKhjVY0Mj06t/0Gc4kJK9BalSKbKucyn2JqkWu0QgBj1igHREL3UW2AyBvulEuh1h0IfcYipYNjO1WYxlt1YFsp7Bnba3UaAIf02cqzoTmZvGx4qWb7KXl3PieV4w4dRkKzFeV1XfYijnxxWoKSgoYnyf4Nvz2TSnwbC1zynSmHvqO9cYUcEanN6yserKxl6amumeKI0vRvL5Kek61DYMJnIPSSjRpvc/BNwi2EIBTfbHeuBD/MAc2//L17CO1BFG8Ys3vqARBaJ8ZXNMy14xQTgG0oGzfCU0fV0S1u+JBN9FzFV4P46rWJ3nG7Ix99An3zAJpfR9bD2E9I1nt0LGi/a/TRvdvUTRKsNkpadNKwRFhH0rGkWBqhJqskQLkKK9j7/yY5GWv/IGALVmmGiibS+JdG6dIfK1ay2wtaI951jfSxPML2jiLv5GLz/6SQEfDgsK+nvnRcYhm9Ubkl7i1qOceWnwz6Db5pW3q3ci/GPKq7QXqhc2BBAe1KSoyp4qApFV1/IdyOEByo4TNUVQGCYr9L7uwNetj+BEkF1pao2Z5L43Lj"};
+const sealed = {"salt":"CYQuv4ZNDbaJmEm10C1C6A==","iv":"BDuAlOEwOzTLcfxA","iterations":600000,"payload":"2P4ku2Ks7XuoeZOnHSf+OMyhl+17x+PMfjfwbazFb9g9gYiUuCExH8/7rhKFJGqLr2bssFuu44BKYI6dWvHSFERXraZlV5XEgGqoOy3YEZ2Cs9E0oK5W12NSORbXEDxOXPBb4S1e2g7UwUIk/JBP/13rbA+ghORf5MOvtRhS/TKGwO6o8FAtQratPh12c92SrpgGIaANvAEP08Fy5Hr0hJY78QsSjjrLfW51ukE5xwZck5YsU8LPeMdQ03AbadOakUt7O5nEyd7JMswm35OhovWUuAqtlkQjOLku0nt0+BPe2UICGXzbcOWCODNi/wp5Y+dp+sPL6xuXvsJURlWQikxemPacc4nFRRwoPZzNDP52fiClS31vEn4Hl0lb1aDRaNX5wLTFFDq0mIXEC7S9sU9B+CSXpke4qZRe9h61VespiZfZcYnTEigrHfUF7NaCJ9jw/u96SJGbxg1j+170XsOx5uZ1Wtmw9xMTEaiQX/JkWoGZGr5Cy6Od5tyMC9LyKvUQo3zI1GDxA/RTfBoPpUVwnOHmsgbmJipFoC05PhbHe8amQUSyRomoPskPGL0MErsm8N82wdOhHL4tdw++trh/2lZYW91N"};
 const storageKey = 'taoli-hongbao-2026-autumn:names';
+const inviteKey = storageKey + ':invitation-v2';
+let invite = '';
 const form = document.querySelector('form');
 const input = form.querySelector('input');
+const slots = form.querySelectorAll('.pin span');
 const enter = form.querySelector('button');
 const choose = document.getElementById('choose');
 const statusText = document.getElementById('status');
+const sharedLink = document.getElementById('sharedLink');
 const fromBase64 = value => Uint8Array.from(atob(value), c => c.charCodeAt(0));
 const encoder = new TextEncoder();
+function renderPin() {
+  slots.forEach((slot,i) => {
+    slot.classList.toggle('filled', i < input.value.length);
+    slot.classList.toggle('active', i === Math.min(input.value.length,3));
+  });
+}
+input.oninput = () => {
+  input.value = input.value.replace(/[^0-9]/g,'').slice(0,4);
+  input.removeAttribute('aria-invalid');
+  statusText.textContent = '';
+  renderPin();
+};
 function hasRoster() {
   try {
     const lists = JSON.parse(sessionStorage.getItem(storageKey));
@@ -78,21 +108,34 @@ function hasRoster() {
 }
 function showClasses(ready) {
   input.value = '';
-  form.hidden = ready;
+  input.removeAttribute('aria-invalid');
+  renderPin();
+  form.hidden = ready || !invite;
   choose.hidden = !ready;
+  sharedLink.hidden = true;
+  sharedLink.value = '';
+  document.getElementById('noInvite').hidden = ready || Boolean(invite);
+  document.getElementById('demo').hidden = ready;
   statusText.textContent = '';
 }
 async function unlock(code) {
-  if (enter.disabled) return;
+  if (enter.disabled || !invite) return;
+  if (!/^[0-9]{4}$/.test(code)) {
+    input.setAttribute('aria-invalid','true');
+    statusText.textContent = '请完整输入 4 位数字。';
+    input.focus();
+    return;
+  }
   statusText.textContent = '';
   if (!window.crypto?.subtle) {
     statusText.textContent = '请用新版浏览器通过 HTTPS 打开教师入口。';
     return;
   }
   enter.disabled = true;
+  input.readOnly = true;
   enter.textContent = '正在打开…';
   try {
-    const secret = code.toUpperCase().replace(/[\s-]/g,'');
+    const secret = 'hongbao:v2:' + invite + ':' + code;
     const material = await crypto.subtle.importKey('raw',encoder.encode(secret),'PBKDF2',false,['deriveKey']);
     const key = await crypto.subtle.deriveKey(
       {name:'PBKDF2',hash:'SHA-256',salt:fromBase64(sealed.salt),iterations:sealed.iterations},
@@ -112,8 +155,12 @@ async function unlock(code) {
     showClasses(true);
   } catch {
     statusText.textContent = '教师码不正确，请核对后重试。';
-    input.select();
+    input.setAttribute('aria-invalid','true');
+    input.value = '';
+    renderPin();
   } finally {
+    input.readOnly = false;
+    if (!form.hidden) input.focus();
     enter.disabled = false;
     enter.textContent = '进入课堂';
   }
@@ -132,19 +179,47 @@ for (const {id,label} of classes) {
   };
   document.getElementById('buttons').append(button);
 }
+document.getElementById('copy').onclick = async () => {
+  const url = location.origin + location.pathname + '#t=' + invite;
+  try {
+    await navigator.clipboard.writeText(url);
+    statusText.textContent = '教师链接已复制，教师码请另行发送。';
+  } catch {
+    sharedLink.hidden = false;
+    sharedLink.value = url;
+    sharedLink.select();
+    statusText.textContent = '请复制上方链接，教师码请另行发送。';
+  }
+};
 document.getElementById('logout').onclick = () => {
   sessionStorage.removeItem(storageKey);
   showClasses(false);
 };
 addEventListener('pageshow', event => {
-  if (event.persisted) showClasses(hasRoster());
+  if (event.persisted) start();
 });
-function start() {
-  const code = location.hash.slice(1);
-  if (code) history.replaceState(null,'',location.pathname);
-  if (hasRoster()) showClasses(true);
-  else if (code) unlock(code);
+async function start() {
+  const fragment = location.hash.slice(1);
+  if (fragment) history.replaceState(null,'',location.pathname);
+  try {
+    const previous = sessionStorage.getItem(inviteKey) || '';
+    invite = fragment ? /^t=([\w-]{22})$/.exec(fragment)?.[1] || '' : previous;
+    // 保留已发出的教师入口书签。旧链接也必须输入四位码。
+    if (/^[A-Z2-9]{4}(-[A-Z2-9]{4}){4}$/.test(fragment)) {
+      const raw = await crypto.subtle.digest('SHA-256',encoder.encode('hongbao:teacher-link:' + fragment));
+      invite = btoa(String.fromCharCode(...new Uint8Array(raw,0,16)))
+        .replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    }
+    if (invite && previous !== invite) {
+      sessionStorage.removeItem(storageKey);
+      sessionStorage.setItem(inviteKey,invite);
+    }
+    showClasses(Boolean(invite) && hasRoster());
+  } catch {
+    statusText.textContent = '请允许浏览器使用会话存储，再打开教师专属链接。';
+  }
 }
+addEventListener('hashchange', start);
 start();
 </script>
 </body>

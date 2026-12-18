@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ca1521">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>积分红包 · 实名在线入口</title>
+<link rel="icon" href="lucky-cat.webp">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:28px 0 40px;color:#79351f;font:16px/1.55 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:radial-gradient(ellipse 68% 74% at 50% 37%,#ff8c2e,#fa3a1e 58%,transparent 100%),linear-gradient(165deg,#d1171f,#b4061e)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-conic-gradient(from 5deg at 50% 40%,#ffef9c2b 0deg,transparent 7deg,transparent 16deg);mask-image:radial-gradient(ellipse 65% 76% at 50% 40%,#0008 40%,transparent)}
+main{width:min(92vw,456px);text-align:center;position:relative}
+img{width:clamp(150px,27svh,232px);height:auto;display:block;margin:0 auto -22px;position:relative;filter:drop-shadow(0 7px 8px #98170765)}
+section{border-radius:30px;border:3px solid #ffc361;box-shadow:0 5px #ee912d,0 10px #b82315,0 18px 32px #7c08194d,inset 0 0 0 5px #fffae9,inset 0 0 0 6px #f4d198;background:linear-gradient(#fffbea,#ffeed6);padding:36px 7% 22px}
+h1{font-size:clamp(22px,5.25vw,27px);margin:0;font-weight:850;letter-spacing:.04em}
+p{margin:6px 0 19px;font-size:15px;color:#975434}
+input,button{font:inherit;width:100%}
+input{display:block;height:52px;border:1.5px solid #f0be80;border-radius:14px;background:#fffdfa;text-align:center;color:#73351d;font-size:17px;letter-spacing:.05em}
+input::placeholder{font-size:16px;color:#ae7a54;letter-spacing:.02em}
+button{display:block;border:0;cursor:pointer;touch-action:manipulation}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #f79a29;outline-offset:3px}
+.primary{font-weight:800;font-size:18px;margin:14px 0 0;display:flex;align-items:center;justify-content:center;gap:10px;color:#fff9dc;background:linear-gradient(#ff5937,#ed301b);box-shadow:0 4px #c32a0b,inset 0 1.5px #ff926a,0 7px 14px #bd220f20;border-radius:15px;min-height:53px;padding:9px 14px}
+.primary:not(:disabled):hover{filter:brightness(1.06)}
+.primary:not(:disabled):active{translate:0 2px}
+.primary:disabled{opacity:.65;cursor:wait}
+.primary::after{content:"";border-top:2.5px solid;border-right:2.5px solid;transform:rotate(45deg);width:8px;height:8px}
+.note{margin:23px 0 0;color:#91522b;font-size:14px}
+.secondary{display:inline-block;background:transparent;font-weight:600;text-decoration:underline;text-underline-offset:3px;color:#a83c20;margin-top:7px;padding:6px;width:auto;font-size:14px}
+#status{color:#bb1d12;font-size:14px;margin:14px 0 0;font-weight:600}
+#status:empty{display:none}
+</style>
+</head>
+<body>
+<main>
+<img width="1200" height="960" src="lucky-cat.webp" alt="">
+<section>
+<h1>积分红包 · 教师入口</h1>
+<form id="unlock">
+  <p>输入教师码，打开实名课堂。</p>
+  <input type="password" aria-label="教师码" aria-describedby="status" autocomplete="off" spellcheck="false" placeholder="请输入教师码" required>
+  <button type="submit" class="primary">进入课堂</button>
+  <div class="note">使用教师专属链接可以直接选择班级。</div>
+  <a class="secondary" href="./#g4">用编号体验抽红包</a>
+</form>
+<div id="choose" hidden>
+  <p>选择班级，打开带姓名的在线课堂。</p>
+  <div id="buttons"></div>
+  <div class="note">下课后请关闭本标签页或返回这里退出。</div>
+  <button type="button" id="logout" class="secondary">退出实名课堂</button>
+</div>
+<div id="status" role="status"></div>
+<noscript>请允许浏览器运行 JavaScript 后重试。</noscript>
+</section>
+</main>
+<script src="classes.js"></script>
+<script>
+'use strict';
+const sealed = {"salt":"3CFQDeEb55gFnugpQjbonQ==","iv":"UwoPanFPWvUNred6","iterations":600000,"payload":"BI0DVYkzVSZv9IXdTzjl14pgA1SaPVZ4Qsu7ACZoaxyKGXKhjVY0Mj06t/0Gc4kJK9BalSKbKucyn2JqkWu0QgBj1igHREL3UW2AyBvulEuh1h0IfcYipYNjO1WYxlt1YFsp7Bnba3UaAIf02cqzoTmZvGx4qWb7KXl3PieV4w4dRkKzFeV1XfYijnxxWoKSgoYnyf4Nvz2TSnwbC1zynSmHvqO9cYUcEanN6yserKxl6amumeKI0vRvL5Kek61DYMJnIPSSjRpvc/BNwi2EIBTfbHeuBD/MAc2//L17CO1BFG8Ys3vqARBaJ8ZXNMy14xQTgG0oGzfCU0fV0S1u+JBN9FzFV4P46rWJ3nG7Ix99An3zAJpfR9bD2E9I1nt0LGi/a/TRvdvUTRKsNkpadNKwRFhH0rGkWBqhJqskQLkKK9j7/yY5GWv/IGALVmmGiibS+JdG6dIfK1ay2wtaI951jfSxPML2jiLv5GLz/6SQEfDgsK+nvnRcYhm9Ubkl7i1qOceWnwz6Db5pW3q3ci/GPKq7QXqhc2BBAe1KSoyp4qApFV1/IdyOEByo4TNUVQGCYr9L7uwNetj+BEkF1pao2Z5L43Lj"};
+const storageKey = 'taoli-hongbao-2026-autumn:names';
+const form = document.querySelector('form');
+const input = form.querySelector('input');
+const enter = form.querySelector('button');
+const choose = document.getElementById('choose');
+const statusText = document.getElementById('status');
+const fromBase64 = value => Uint8Array.from(atob(value), c => c.charCodeAt(0));
+const encoder = new TextEncoder();
+function hasRoster() {
+  try {
+    const lists = JSON.parse(sessionStorage.getItem(storageKey));
+    return Array.isArray(lists) && lists.length === classes.length &&
+      classes.every(({quotas},i) => Array.isArray(lists[i]) && lists[i].length === quotas.length &&
+        lists[i].every(name => typeof name === 'string' && name.length > 0 && name.length < 12));
+  } catch { return false; }
+}
+function showClasses(ready) {
+  input.value = '';
+  form.hidden = ready;
+  choose.hidden = !ready;
+  statusText.textContent = '';
+}
+async function unlock(code) {
+  if (enter.disabled) return;
+  statusText.textContent = '';
+  if (!window.crypto?.subtle) {
+    statusText.textContent = '请用新版浏览器通过 HTTPS 打开教师入口。';
+    return;
+  }
+  enter.disabled = true;
+  enter.textContent = '正在打开…';
+  try {
+    const secret = code.toUpperCase().replace(/[\s-]/g,'');
+    const material = await crypto.subtle.importKey('raw',encoder.encode(secret),'PBKDF2',false,['deriveKey']);
+    const key = await crypto.subtle.deriveKey(
+      {name:'PBKDF2',hash:'SHA-256',salt:fromBase64(sealed.salt),iterations:sealed.iterations},
+      material,{name:'AES-GCM',length:256},false,['decrypt']
+    );
+    const plain = await crypto.subtle.decrypt(
+      {name:'AES-GCM',iv:fromBase64(sealed.iv),additionalData:encoder.encode(JSON.stringify(classes))},
+      key,fromBase64(sealed.payload)
+    );
+    try {
+      sessionStorage.setItem(storageKey,new TextDecoder().decode(plain));
+    } catch {
+      statusText.textContent = '请允许浏览器使用会话存储，再打开实名课堂。';
+      return;
+    }
+    if (!hasRoster()) throw new Error();
+    showClasses(true);
+  } catch {
+    statusText.textContent = '教师码不正确，请核对后重试。';
+    input.select();
+  } finally {
+    enter.disabled = false;
+    enter.textContent = '进入课堂';
+  }
+}
+form.onsubmit = event => {
+  event.preventDefault();
+  unlock(input.value);
+};
+for (const {id,label} of classes) {
+  const button = document.createElement('button');
+  button.className = 'primary';
+  button.textContent = label;
+  button.onclick = () => {
+    if (!hasRoster()) return showClasses(false);
+    location.assign('./#' + id);
+  };
+  document.getElementById('buttons').append(button);
+}
+document.getElementById('logout').onclick = () => {
+  sessionStorage.removeItem(storageKey);
+  showClasses(false);
+};
+addEventListener('pageshow', event => {
+  if (event.persisted) showClasses(hasRoster());
+});
+function start() {
+  const code = location.hash.slice(1);
+  if (code) history.replaceState(null,'',location.pathname);
+  if (hasRoster()) showClasses(true);
+  else if (code) unlock(code);
+}
+start();
+</script>
+</body>
+</html>

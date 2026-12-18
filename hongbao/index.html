@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c91524">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>积分红包 · 桃李杯</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='4' y='1' width='32' height='38' rx='7' fill='%23ed2722'/%3E%3Cpath d='M4 10Q20 24 36 10' fill='none' stroke='%23ffe69a' stroke-width='2'/%3E%3Ccircle fill='%23ffcb48' cx='20' cy='17' r='6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" class="defs">
+  <defs>
+    <symbol id="v-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="v-sound" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5ZM15 8a6 6 0 0 1 0 8M18 4.7a10 10 0 0 1 0 14.6"/></symbol>
+    <symbol id="v-mute" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5ZM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="v-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="v-contract" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+    <symbol id="v-history" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M2.5 4.5v6H8M12 7.5V12l3.3 2"/></symbol>
+    <symbol id="v-shuffle" viewBox="0 0 24 24"><path d="M3 6h2.8c5.3 0 7.1 12 12.4 12H21m-3-3 3 3-3 3M3 18h2.8c2.1 0 3.3-2.1 4.1-3.3M14 9c1.5-2.4 2.5-3 4.2-3H21m-3-3 3 3-3 3"/></symbol>
+    <symbol id="v-check" viewBox="0 0 24 24"><path d="m4 12 5.5 5.5L20 7" stroke-width="3.4"/></symbol>
+    <symbol id="v-users" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="9" cy="7" r="4.5"/><path d="M.8 19c0-4 4-6 8.2-6s8.2 2 8.2 6c0 1.3-.6 2-2 2H2.8c-1.3 0-2-.7-2-2ZM14.6 10.6A6.5 6.5 0 0 0 15 4a3.9 3.9 0 1 1-.4 6.6ZM16 12.7c4.3 0 7.3 2.1 7.3 5.7 0 1.2-.6 1.9-1.9 1.9h-2.3c.6-3.8-1.2-6.3-3.1-7.6Z"/></g></symbol>
+    <symbol id="v-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="v-next" viewBox="0 0 24 24"><path d="M3.5 12H20m-7-7 7 7-7 7"/></symbol>
+    <symbol id="v-spark" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M15 3Q17 15 27 17 17 19 15 31 13 19 3 17 13 15 15 3M26 0Q27 5 32 6 27 7 26 12 25 7 20 6 25 5 26 0"/></symbol>
+    <symbol id="v-star" viewBox="0 0 24 24"><path d="m12 2 3.2 6.5 7.1 1-5.1 5 1.2 7.1L12 18.2l-6.4 3.4 1.2-7.1-5.1-5 7.1-1Z" fill="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="v-crown" viewBox="0 0 64 48"><path fill="currentColor" d="m4 11 15 11L32 4l13 18 15-11-6 25H10ZM11 40h42v5H11Z" stroke-width="2"/><circle cx="4" cy="10" r="3" fill="currentColor"/><circle cx="32" cy="4" r="3" fill="currentColor"/><circle cx="60" cy="10" r="3" fill="currentColor"/></symbol>
+    <linearGradient id="cup" x2="0.28" y2="1"><stop stop-color="#fffde4"/><stop offset=".42" stop-color="#ffdf73"/><stop offset="1" stop-color="#ff9c1f"/></linearGradient>
+    <linearGradient id="wave" x2="0" y2="1"><stop stop-color="#ff5431"/><stop offset="1" stop-color="#c00a1b"/></linearGradient>
+    <linearGradient id="front" x2="0" y2="1"><stop stop-color="#ec2d24"/><stop offset="1" stop-color="#a30522"/></linearGradient>
+    <linearGradient id="silk" x2="1" y2="0"><stop stop-color="#ffa14c"/><stop offset=".34" stop-color="#ffda8b"/><stop offset=".85" stop-color="#ff9143"/><stop offset="1" stop-color="#ffd68b"/></linearGradient>
+    <g id="clouds">
+      <path d="M-15 57C27 35 83 51 101 98c58-33 112-7 131 37 89-36 137 17 213 37 116 30 165 18 312 51v34H-15Z" fill="url(#wave)" stroke="#ff7348" stroke-width="2"/>
+      <path d="M-20 104C43 76 94 127 77 159c38-32 79-23 106-3 43 32 85 38 163 33 86-6 146 25 224 32L550 260H-20Z" fill="url(#front)" stroke="url(#silk)" stroke-width="2.7"/>
+      <path d="M-20 117c65-27 108 22 77 59-22 27-64-3-42-23 11-11 26 4 14 11m42 16c14-31 65-47 99-18 30 26-1 58-22 42-17-13 2-32 11-16m35-10c46 23 85 24 153 20 39-2 68 5 99 13" fill="none" stroke="#ffb050" stroke-width="2" opacity=".54"/>
+    </g>
+    <g id="wisp" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 54h92c38 0 45-36 17-39-14-1-21 15-9 19M47 53c-37-7-27-39 0-36C60-5 90-4 97 18M64 52c-25-11-10-32 5-26 12 5 3 17-4 10M132 31c24-15 40 8 27 20-8 8-20 7-37 7m-17 8h86"/></g>
+  </defs>
+</svg>
+<div class="scenery" aria-hidden="true">
+  <div class="sun"></div>
+  <svg class="wisps" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><use href="#wisp" transform="translate(-64 283) scale(1.25)"/><use href="#wisp" transform="translate(1510 160) scale(-1.45 1.45)"/><use href="#wisp" transform="translate(605 678) scale(.8)"/></svg>
+  <div id="ornaments"></div>
+  <svg class="waves" viewBox="0 0 1440 238" preserveAspectRatio="none"><use href="#clouds"/><use href="#clouds" transform="translate(1440) scale(-1 1)"/></svg>
+</div>
+<header>
+  <div class="brand">
+    <svg class="trophy" viewBox="0 0 50 50" aria-hidden="true">
+      <g fill="none" stroke="url(#cup)" stroke-width="4" stroke-linejoin="round"><path d="M10 10H3Q3 25 17 25M40 10h7Q47 25 33 25"/></g>
+      <path fill="url(#cup)" d="M10 5h30c0 15-3 24-12 26v5q0 3 7 4v4H15v-4q7-1 7-4v-5C13 29 10 20 10 5"/>
+      <rect x="8" y="3" rx="2.5" width="34" height="5" fill="#fff4ac"/><rect x="12" y="41" width="26" height="5" rx="2.5" fill="url(#cup)"/>
+      <path d="m25 10.5 2.5 5 5.5.8-4 3.9.95 5.5L25 23l-5 2.7 1-5.5-4-3.9 5.5-.8Z" fill="#e75513"/>
+    </svg>
+    <span>桃李杯</span>
+  </div>
+  <div class="class-switch">
+    <button id="classButton" class="round" aria-haspopup="true" aria-expanded="false" aria-controls="classMenu"><span></span><svg class="icon"><use href="#v-down"/></svg></button>
+    <div id="classMenu" hidden></div>
+  </div>
+  <nav aria-label="课堂工具">
+    <button id="historyButton" class="round" aria-label="抽取记录" title="抽取记录"><svg class="icon"><use href="#v-history"/></svg><span>抽取记录</span></button>
+    <button id="audioButton" class="round"><svg class="icon"><use href="#v-sound"/></svg></button>
+    <button id="fullButton" class="round" hidden><svg class="icon"><use href="#v-expand"/></svg></button>
+  </nav>
+</header>
+<main>
+  <section class="stage" aria-label="积分红包">
+    <h1><img src="title.webp" alt="积分红包" width="1080" height="360" draggable="false"></h1>
+    <button id="draw" class="draw">
+      <span class="mascot"><img src="lucky-cat.webp" alt="" width="1200" height="960" draggable="false"></span>
+      <span class="gold"><svg class="icon"><use href="#v-spark"/></svg><span id="call">拆红包</span><svg class="icon"><use href="#v-spark"/></svg></span>
+    </button>
+  </section>
+  <section class="board" aria-labelledby="rosterTitle">
+    <div class="board-top">
+      <h2 id="rosterTitle"><svg class="icon"><use href="#v-users"/></svg>选择同学</h2>
+      <button id="random"><svg class="icon"><use href="#v-shuffle"/></svg>随机选人</button>
+    </div>
+    <div id="roster" aria-label="同学名单"></div>
+    <div class="progress">
+      <span id="counter" aria-live="polite"></span>
+      <div class="track"><div id="bar"></div></div>
+    </div>
+  </section>
+</main>
+<dialog id="result" aria-labelledby="winner" aria-describedby="breakdown">
+  <canvas aria-hidden="true"></canvas>
+  <div class="aura" aria-hidden="true"></div>
+  <div class="prize">
+    <button class="close" aria-label="关闭结果"><svg class="icon"><use href="#v-close"/></svg></button>
+    <div class="award"><svg class="icon"><use href="#v-crown"/></svg><span id="congrats"></span></div>
+    <h2 id="winner"></h2>
+    <div class="earned"><strong id="sum"></strong> 积分</div>
+    <p id="breakdown"></p>
+    <div id="packets"></div>
+    <button id="next" class="gold"><span></span><svg class="icon"><use href="#v-next"/></svg></button>
+  </div>
+</dialog>
+<dialog id="history" class="sheet" aria-labelledby="historyTitle">
+  <button class="close" aria-label="关闭记录"><svg class="icon"><use href="#v-close"/></svg></button>
+  <h2 id="historyTitle"><svg class="icon"><use href="#v-history"/></svg>抽取记录</h2>
+  <p id="historyClass"></p>
+  <div class="ledger">
+    <table>
+      <thead><tr><th>同学</th><th>红包总数</th><th>30 分红包</th><th>总积分</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div id="empty">还没有同学抽过红包</div>
+  </div>
+  <div class="actions"><button id="reset">重新开始</button><button class="solid close-history">返回抽取</button></div>
+</dialog>
+<dialog id="confirm" class="sheet" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">开启新一轮？</h2>
+  <p id="warning"></p>
+  <div class="actions"><button id="cancel">取消</button><button class="solid" id="clear">确认重新开始</button></div>
+</dialog>
+<div id="notice" role="status" hidden></div>
+<script src="classes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
